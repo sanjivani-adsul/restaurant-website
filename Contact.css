@@ -1,0 +1,205 @@
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') no-repeat center center/cover;
+      position: relative;
+      min-height: 100vh;
+      overflow-x: hidden;
+    } 
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: -1; 
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px 50px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav .logo {
+      font-size: 26px;
+      font-weight: bold;
+      color: orange;
+      letter-spacing: 2px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      color: orange;
+      text-shadow: 0 0 8px orange;
+    }
+
+    .contact-section {
+      background: rgba(0,0,0,0.85);
+      padding: 70px 40px;
+      margin: 80px auto;
+      max-width: 750px;
+      border-radius: 14px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+      text-align: center;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    .contact-section h2 {
+      color: orange;
+      font-size: 38px;
+      margin-bottom: 20px;
+    }
+    .contact-section p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 12px;
+      color: #f0f0f0;
+    }
+
+    .social-icons {
+      margin-top: 20px;
+    }
+    .social-icons a img {
+      width: 32px;
+      margin: 0 10px;
+      filter: brightness(0) invert(1);
+      transition: 0.3s;
+    }
+    .social-icons a img:hover {
+      filter: brightness(1) invert(0) drop-shadow(0 0 6px orange);
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.9);
+      color: #f0f0f0;
+      margin-top: 80px;
+      padding: 50px 20px 20px;
+    }
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: auto;
+      gap: 30px;
+    }
+    .footer-box {
+      flex: 1;
+      min-width: 250px;
+    }
+    .footer-box h3 {
+      color: orange;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+    .footer-box p, .footer-box ul li a {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #ccc;
+    }
+    .footer-box ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-box ul li {
+      margin-bottom: 8px;
+    }
+    .footer-box ul li a:hover {
+      color: orange;
+      text-shadow: 0 0 8px orange;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      margin-top: 30px;
+    }
+
+    .feedback-section {
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .feedback-section h2 {
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    .feedback-section textarea {
+      width: 500px;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      background-color: black;
+      color: white;
+    }
+
+    .rating {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin: 15px 0;
+      flex-direction: row-reverse;
+    }
+
+    .rating input {
+      display: none;
+    }
+
+    .rating label {
+      font-size: 25px;
+      color: #ccc;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .rating input:checked ~ label,
+    .rating label:hover,
+    .rating label:hover ~ label {
+      color: gold;
+    }
+
+    .feedback-section button {
+      background: #ff6600;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .feedback-section button:hover {
+      background: #e65c00;
+    }
+    
+    @media (max-width: 768px) {
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .social-icons {
+        justify-content: center;
+      }
+    }

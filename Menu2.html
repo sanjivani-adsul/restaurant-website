@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Menu</title>
+<link rel="icon" type="image/x-icon" href="./IMG/restaurant.jpg">
+<link rel="stylesheet" href="Menu2.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">The Food Box</div>
+  <ul>
+    <li><a href="Home.html">Home</a></li>
+    <li><a href="Menu2.html">Menu</a></li>
+    <li><a href="About.html">About</a></li>
+    <li><a href="Contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="menu-controls">
+  <div class="dropdown">
+    <button id="veg">Veg</button>
+    <div class="dropdown-content">
+      <button onclick="showMenu('veg','starters')">Starters</button>
+      <button onclick="showMenu('veg','breakfast')">Breakfast</button>
+      <button onclick="showMenu('veg','lunch')">Lunch</button>
+      <button onclick="showMenu('veg','dinner')">Dinner</button>
+    </div>
+  </div>
+  <div class="dropdown">
+    <button id="non-veg">Non-Veg</button>
+    <div class="dropdown-content">
+      <button onclick="showMenu('nonveg','starters')">Starters</button>
+      <button onclick="showMenu('nonveg','breakfast')">Breakfast</button>
+      <button onclick="showMenu('nonveg','lunch')">Lunch</button>
+      <button onclick="showMenu('nonveg','dinner')">Dinner</button>
+    </div>
+  </div>
+  <input type="text" id="searchInput" placeholder="Search items..." onkeyup="applyFilters()" style="width:200px;">
+  <select id="sortSelect" onchange="applyFilters()">
+    <option value="">Sort by</option>
+    <option value="name">Name</option>
+    <option value="price">Price</option>
+  </select>
+  <button onclick="toggleCart()">🛒 Cart</button>
+</div>
+
+<div id="menuGrid" class="menu-grid"></div>
+
+<div id="cartSidebar">
+  <h2>My Cart</h2>
+  <div id="cartItems"></div>
+  <div id="cartTotal">Total: ₹0</div>
+  <button onclick="checkout()">Checkout</button>
+</div>
+
+<script>
+const menu = {
+   veg: {
+    starters: [
+      {name: "Paneer Tikka", price: "₹180", img: "https://spicecravings.com/wp-content/uploads/2020/10/Paneer-Tikka-Featured-1.jpg"},
+      {name: "Veg Spring Roll", price: "₹120", img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2013/12/spring-rolls.jpg"},
+      {name: "Hara Bhara Kebab", price: "₹150", img: "https://www.vegrecipesofindia.com/wp-content/uploads/2013/01/hara-bhara-kabab-recipe-1.jpg"},
+      {name: "Cheese Balls", price: "₹130", img: "https://images.squarespace-cdn.com/content/v1/5cef7b136434550001a53d10/1592904787982-5YKYYYNYKUC2VY93ZSYQ/cheeseballs2.JPG"},
+      {name: "Corn Chaat", price: "₹100", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpa1IAuAUF4u4RZgyV-kWO5NKSxcsmx_KeUQ&s"},
+      {name: "Paneer Pakora", price: "₹140", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZEe2TusbyCKJRFJ1IYnWZEac2KqvJlXDo4Q&s"},
+      {name: "Stuffed Mushrooms", price: "₹160", img: "https://www.allrecipes.com/thmb/aOv8k1w6rKS_T6ay2r44LC19IPk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/12751-Crab-Stuffed-Mushrooms-ddmfs-2x1-028-562b999380ba445e937e210292972bb1.jpg"},
+      {name: "Veg Manchurian", price: "₹150", img: "https://www.temptingtreat.com/wp-content/uploads/2025/02/manchurian-with-product-p1-2.jpg"},
+      {name: "Masala papad", price: "₹130", img: "https://t4.ftcdn.net/jpg/09/34/65/85/360_F_934658531_7yhFm5BQ6NJ9lieQr9hc31RFqMe1cycQ.jpg"},
+      {name: "Fruit Salad", price: "₹180", img: "https://www.meatloafandmelodrama.com/wp-content/uploads/2023/04/tropical-fruit-salad-square-500x500.jpeg"},
+      {name: "Stuffes tandoori aaloo", price: "₹190", img: "https://orders.popskitchen.in/storage/2024/09/image-350.png"},
+      {name: "Pakora", price: "₹120", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiEhKSUSMOmk7FgktiyBpPNp-MxpVgGdboHw&s"},
+      {name: "Onion ring", price: "₹150", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt97Ljw5a9emkaWYZtwEN8JHiBUqlyBImhhg&s"},
+      {name: "Honey chilli potato", price: "₹170", img: "https://aayanshkitchen.com/wp-content/uploads/2023/03/IMG_5366.jpg"},
+      {name: "Veg seekh kabab", price: "₹190", img: "https://i.ytimg.com/vi/hCPBEIi-aJU/maxresdefault.jpg"},
+      {name: "Veg Garlic bread", price: "₹180", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbo3aqrmKXKZ9az3ULj_NoST01uOOdQQWvWQ&s"},
+      {name: "Veg Cutlet", price: "₹175", img: "https://www.cookwithmanali.com/wp-content/uploads/2021/04/Veg-Cutlet-500x500.jpg"}
+    ],
+    breakfast: [
+      {name: "Idli Sambar", price: "₹80", img: "https://www.foodiaq.com/wp-content/uploads/2025/06/Idli-chutney-sambar.jpg"},
+      {name: "Poha", price: "₹50", img: "https://indischwindisch.com/wp-content/uploads/2023/05/Poha-1.jpg"},
+      {name: "Masala Dosa", price: "₹90", img: "https://vismaifood.com/storage/app/uploads/public/8b4/19e/427/thumb__700_0_0_0_auto.jpg"},
+      {name: "Upma", price: "₹70", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXWHMTQDALTpyB8sxVUrmiTHqvoDWnd2VxNg&s"},
+      {name: "Pancakes", price: "₹100", img: "https://www.yummytummyaarthi.com/wp-content/uploads/2022/08/pancakes-1.jpg"},
+      {name: "Bread Butter", price: "₹40", img: "https://dnmart.in/wp-content/uploads/2024/05/bread-butter-main.png"},
+      {name: "Veg Sandwich", price: "₹80", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5mxPW-2W_xvjQBjAAn4Go4OGQVlTpCAU4nA&s"},
+      {name: "Avocado Toast", price: "₹60", img: "https://pinchmegood.com/wp-content/uploads/2018/01/Final-round-toast-on-a-pink-plate-covered-in-avocado-topped-with-seeds-with-more-behind-it-scaled.jpg"},
+      {name: "Veg Upma Dhokla", price: "₹70", img: "https://static.toiimg.com/thumb/53908858.cms?imgsize=247577&width=800&height=800"},
+      {name: "Methi Thepla", price: "₹80", img: "https://www.indubenkhakhrawala.com/wp-content/uploads/2025/04/Gujarati-Methi-Thepla-Made-By-Induben-Khakhrawala.jpg"},
+      {name: "Misal pav", price: "₹140", img: "https://eatout-beta-wp.outlooktraveller.com/wp-content/uploads/2025/08/Untitled-design-41.png?w=640"},
+      {name: "Pav bhaji", price: "₹180", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmRIpCChGhQI0knGdofxT4I7thSzBNXYuNTQ&s"},
+      {name: "Sabudana khichdi", price: "₹140", img: "https://images.news18.com/ibnkhabar/uploads/2023/02/sabudana-khichdi.jpg"},
+      {name: "Burger", price: "₹90", img: "https://imgmediagumlet.lbb.in/media/2025/01/6790b9b0e59da653ef5df1de_1737537968281.jpg"},
+      {name: "pizza", price: "₹150", img: "https://www.sargento.com/assets/Uploads/Recipe/Image/pizza-v3__FocusFillWyIwLjAwIiwiMC4wMCIsODAwLDQ3OF0_CompressedW10.jpg"},
+      {name: "Fries", price: "₹80", img: "https://thecozycook.com/wp-content/uploads/2020/02/Copycat-McDonalds-French-Fries-.jpg"},
+      {name: "Samosa", price: "₹90", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJFPP0wyCOQefudUz7vjo9QtLIXPz9BWoY_g&s"},
+      {name: "Masala maggi", price: "₹90", img: "https://www.awesomecuisine.com/wp-content/uploads/2020/06/egg-masala-maggi.jpg"},
+      {name: "Utappam", price: "₹120", img: "https://i.pinimg.com/736x/81/04/62/8104624e3bb3e37e8bd90c8724b33736.jpg"},
+      {name: "Kachori", price: "₹40", img: "https://www.samosasingh.com/wp-content/uploads/2024/02/allopyazkachori.jpg"}
+
+    ],
+    lunch: [
+      {name: "Veg Thali", price: "₹200", img: "https://assets.cntraveller.in/photos/65af464cad0a5e7cdc919e31/3:2/w_4200,h_2800,c_limit/MHT94M.jpg"},
+      {name: "Dal Tadka & Rice", price: "₹150", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcDqyHvXxxtkvkGmkDXF-8SqFHhJNtq1zyrw&s"},
+      {name: "Paneer Butter Masala", price: "₹220", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQRQMKHs5qBBmBwVN6e7UTPlt3PpK2c6T8XA&s"},
+      {name: "Chole Bhature", price: "₹180", img: "https://www.happy-tummy.co.in/wp-content/uploads/2020/07/Chole-Bhature-scaled.jpg"},
+      {name: "Veg Fried Rice", price: "₹160", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVxe2hrykAwwn6oPgwN-xqDesT-Wr9PQ2cgw&s"},
+      {name: "Mix Veg Curry", price: "₹170", img: "https://shwetainthekitchen.com/wp-content/uploads/2023/03/mixed-vegetable-curry.jpg"},
+      {name: "Methi Malai Paneer", price: "₹210", img: "https://www.easycookingwithmolly.com/wp-content/uploads/2012/04/malai-methi-paneer-recipe.jpg"},
+      {name: "Veg Kofta Curry", price: "₹200", img: "https://www.whiskaffair.com/wp-content/uploads/2020/09/Lauki-Kofta-2-1.jpg"},
+      {name: "Aloo Mutter", price: "₹160", img: "https://www.secondrecipe.com/wp-content/uploads/2024/10/aloo-matar-dry-recipe.jpg"},
+      {name: "Veg Pulao", price: "₹180", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV6hHsdRra7_tRyuydr39_rXR4z2hINY69jQ&s"},
+      {name: "Baingan bharta tandoori roti", price: "₹200", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRPHCVU9ZilUHq2jPfIdQ9ZiyvEiepR4XTAQ&s"},
+      {name: "Shahi paneer", price: "₹200", img: "https://www.foodiaq.com/wp-content/uploads/2024/11/Shahi-paneer.jpg"},
+      {name: "Bhindi masala", price: "₹120", img: "https://www.cookingcarnival.com/wp-content/uploads/2016/04/Maharashtrian-style-Bhindi-Masala-1.jpg"},
+      {name: "Mix veg", price: "₹180", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSgEBi4RonLOq99J41w-VnZDWvnambKRgeH6A&s"},
+      {name: "Mashroom masala", price: "₹200", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaxhfjH_UT03Zz4bBV2W_85-5aaxoQzYrAHg&s"},
+      {name: "Kaju curry", price: "₹230", img: "https://static.india.com/wp-content/uploads/2024/12/FEATURE-2024-12-02T201142.321.jpg##image/jpg"},
+      {name: "Dal chaval", price: "₹150", img: "https://veganbell.com/wp-content/uploads/2021/09/Dal-Chawal-8.jpg"},
+      {name: "Momos", price: "₹200", img: "https://www.cookwithmanali.com/wp-content/uploads/2021/08/Paneer-Momos-676x1024.jpg"},
+      {name: "Thai curry", price: "₹280", img: "https://www.ourhappymess.com/wp-content/uploads/2022/09/Thai-Red-Curry-Featured-1.jpg"}
+
+    ],
+    dinner: [
+      {name: "Veg Biryani", price: "₹180", img: "https://i.ytimg.com/vi/Do7ZdUodDdw/maxresdefault.jpg"},
+      {name: "Stuffed Paratha", price: "₹120", img: "https://maayeka.com/wp-content/uploads/2012/04/stuffed-Moong-Daal-Paratha-1.jpg"},
+      {name: "Palak Paneer", price: "₹200", img: "https://www.whiskaffair.com/wp-content/uploads/2014/07/Palak-Paneer-2-3.jpg"},
+      {name: "Veg Noodles", price: "₹150", img: "https://shwetainthekitchen.com/wp-content/uploads/2023/03/chinese-vegetable-noodles.jpg"},
+      {name: "Rajma Chawal", price: "₹160", img: "https://mypeppermintkitchen.wordpress.com/wp-content/uploads/2020/12/rajma-chawal-cover.jpg?w=1568"},
+      {name: "Aloo Gobi", price: "₹140", img: "https://www.oliveandmango.com/images/uploads/2022_03_22_aloo_gobi_2.jpg"},
+      {name: "Mushroom Masala", price: "₹180", img: "https://myfoodstory.com/wp-content/uploads/2021/04/Tangy-Mushroom-Masala-with-Matar-4.jpg"},
+      {name: "Paneer Lababdar", price: "₹210", img: "https://theredplatechronicles.home.blog/wp-content/uploads/2020/04/img_20200416_152935-01_copy_1918x2398.jpeg?w=819"},
+      {name: "Veg Hakka Noodles", price: "₹160", img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2021/07/hakka-noodles-recipe.jpg"},
+      {name: "Veg ramen or noodle soup", price: "₹220", img: "https://www.veganricha.com/wp-content/uploads/2020/11/Hot-and-Sour-Ramen-3483.jpg"},
+      {name: "Zunka bhakri", price: "₹190", img: "https://nativchefs.com/singapore/wp-content/uploads/Zunka-Bhakar.jpeg"},
+      {name: "Veg khichdi", price: "₹150", img: "https://www.indianveggiedelight.com/wp-content/uploads/2024/01/oats-khichdi.jpg"},
+      {name: "Kadhi chawal", price: "₹140", img: "https://punjabibyflavor.com/cdn/shop/files/KadhiChawal_4075afec-9fb0-42ad-866a-76ceb2c0cc21.jpg?v=1709086127"},
+      {name: "Chana Masala", price: "₹240", img: "https://sharonpalmer.com/wp-content/uploads/2018/07/vegan-chana-masala-new-photos-main.jpg"},
+      {name: "Dum Biryani", price: "₹220", img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2019/04/veg-biryani-recipe-500x500.jpg"},
+      {name: "Dal Bati churma", price: "300", img: "https://www.secondrecipe.com/wp-content/uploads/2020/11/dal-bati-churma.jpg"},
+      {name: "Undhiyu", price: "₹250", img: "https://zeelskitchen.com/wp-content/uploads/2015/01/Undhiyu-final.jpg"},
+      {name: "Shev bhaji bhakri", price: "₹240", img: "https://madhurasrecipe.com/wp-content/uploads/2020/10/Khandeshi-Shev-Bhaji-Marathi-Recipe-585x464.jpg"},
+      {name: "Dal Makhani", price: "₹190", img: "https://static.toiimg.com/photo/53097626.cms"}
+    ]
+  },
+  nonveg: {
+    starters: [
+      {name: "Chicken Tikka", price: "₹250", img: "https://www.shutterstock.com/image-photo/deliciously-spiced-chicken-tikka-kabab-600nw-2495838045.jpg"},
+      {name: "Fish Fry", price: "₹300", img: "https://www.thetakeiteasychef.com/wp-content/uploads/2017/12/KFF-FI1-Compressed.jpg"},
+      {name: "Mutton Seekh Kebab", price: "₹350", img: "https://arysdeli.com/cdn/shop/files/Hot_SpicySeekhKebab_1800x1800.jpg?v=1705664360"},
+      {name: "Prawn Tempura", price: "₹320", img: "https://ik.imagekit.io/iwcam3r8ka/prod/products/202502/f2c9c7b5-ffb2-4d77-9e2f-a1e18c98cb83.jpg"},
+      {name: "Chicken Wings", price: "₹280", img: "https://bakerbynature.com/wp-content/uploads/2015/02/Sweet-and-Spicy-Sriracha-Chicken-Wings-0-6.jpg"},
+      {name: "Chicken Lollipop", price: "₹260", img: "https://images.ctfassets.net/3s5io6mnxfqz/2QfgYEh5BLQWthT7xtaDZy/183fe36789674eb44ebd64ecc111a7c1/AdobeStock_242313610.jpeg?w=1920"},
+      {name: "Fish Amritsari", price: "₹310", img: "https://aagamanrestaurant.com.au/wp-content/uploads/2023/09/amritsari-fish-fry-1292615420.jpg"},
+      {name: "Prawn Fry", price: "₹330", img: "https://www.thetakeiteasychef.com/wp-content/uploads/2017/06/Chilli-Fried-Prawns-1.jpg"}
+      
+    ],
+    breakfast: [
+      {name: "Egg Omelette", price: "₹60", img: "https://i.guim.co.uk/img/media/352fcb591bc9fd92f97f51913724b0530bebe3e5/0_2429_3567_2139/master/3567.jpg?width=1200&height=900&quality=85&auto=format&fit=crop&s=f5872b12dae2f74cdc36b74bcbb16db0"},
+      {name: "Chicken Sandwich", price: "₹120", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVErFVr9CFcOUFs8WJvOR-MBW1EzIVb0f1xg&s"},
+      {name: "Egg Bhurji", price: "₹80", img: "https://www.ruchifoodline.com/recipes/cdn/recipes/Egg-Bhurji-1-3.jpg"},
+      {name: "Sausage Roll", price: "₹130", img: "https://www.recipetineats.com/tachyon/2025/05/B85-Beef-sausage-rolls-recipe_4.jpg"},
+      {name: "Chicken Roll", price: "₹120", img: "https://lh4.googleusercontent.com/proxy/EG-kWc7b5gqVrXOriIpVK4ao-jNHc5WfpDzv2g0PV_yIhzAl4tAXAy_9q69f00QG-3odYcWYf2jb7keCIUv5DCp2xp16tSMiXnpn"},
+      {name: "Egg Sandwich", price: "₹90", img: "https://staticcookist.akamaized.net/wp-content/uploads/sites/22/2021/12/egg1.jpg"},
+      {name: "Egg Muffin", price: "₹100", img: "https://www.allrecipes.com/thmb/rFjljUUBth7OQFwvrkwcyFUwO90=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/AR-278443--Easy-Breakfast-Egg-Muffins-gw-ddmfs-beauty-4x3-8de490e94dac4f9baa51c73e02b67a28.jpg"},
+      {name: "Chicken Omelette", price: "₹130", img: "https://wellnourished.com.au/wp-content/uploads/2025/03/Chicken-Omelette-web.jpg"}
+    ],
+    lunch: [
+      {name: "Chicken Biryani", price: "₹250", img: "https://ministryofcurry.com/wp-content/uploads/2024/06/chicken-biryani-5.jpg"},
+      {name: "Fish Curry & Rice", price: "₹280", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4S4WkdSJc95EPpKV3ZIIUFR6oBDizt1CZKw&s"},
+      {name: "Butter Chicken", price: "₹300", img: "https://masalaandchai.com/wp-content/uploads/2022/03/Butter-Chicken.jpg"},
+      {name: "Mutton Rogan Josh", price: "₹350", img: "https://www.mydelicious-recipes.com/home/images/267_735_820/mydelicious-recipes-mutton-rogan-josh"},
+      {name: "Chicken Korma", price: "₹320", img: "https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/shahi-chicken-korma.webp?impolicy=slurrp-20210601&width=1200&height=675"},
+      {name: "Prawn Curry", price: "₹330", img: "https://getfish.com.au/cdn/shop/articles/Sri_Lankan_Fish_Prawn_Curry_ed587de9-f895-43d3-8161-ef2ce8b94236.png?v=1714542637"},
+      {name: "Egg Curry & Rice", price: "₹200", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNZ92lfwCkkn2e_Uk0kax8RQnBKWVp3ppi3g&s"},
+      {name: "Chicken Fried Rice", price: "₹250", img: "https://iamhomesteader.com/wp-content/uploads/2025/05/Bang-Bang-Chicken-Fried-Rice-2.jpg"},
+      {name: "Fish Fry Rice", price: "₹280", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzzgQW9eYMuiJ8-Bazt64ANQ23o4EMuolV7A&s"},
+      {name: "Mutton Biryani", price: "₹350", img: "https://www.cubesnjuliennes.com/wp-content/uploads/2021/03/Best-Mutton-Biryani-Recipe.jpg"}
+    ],
+    dinner: [
+      {name: "Chicken Curry", price: "₹270", img: "https://myfoodstory.com/wp-content/uploads/2024/12/Nadan-Chicken-Curry-Village-Style-Kerala-Chicken-Curry-1.jpg"},
+      {name: "Prawns Masala", price: "₹320", img: "https://www.pavaniskitchen.com/wp-content/uploads/2021/02/prawn-masala.jpg"},
+      {name: "Fish Masala", price: "₹300", img: "https://tiffinandteaofficial.com/wp-content/uploads/2024/04/Untitled-1-1.jpg"},
+      {name: "Egg Curry", price: "₹200", img: "https://images.slurrp.com/prod/recipe_images/whiskaffair/kerala-egg-curry-recipe-1617380104_9ZKJESWEXCGSQOTFYETF.webp?impolicy=slurrp-20210601&width=1200&height=675"},
+      {name: "Chicken Tandoori", price: "₹340", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVjiAxC3ahbiOQ-tvNJYDteQcUYi3GahDnMQ&s"},
+      {name: "Mutton Masala", price: "₹360", img: "https://zaykarecipes.com/wp-content/uploads/2016/11/punjabi-mutton-masala.jpg"},
+      {name: "Prawn Biryani", price: "₹330", img: "https://vismaifood.com/storage/app/uploads/public/0ae/185/cba/thumb__1200_0_0_0_auto.jpg"},
+      {name: "Fish Tikka", price: "₹310", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0-716YYVz7e2Bvgf8LwdihesIgbJ5YwKD2Q&s"},
+      {name: "Chiken handi", price: "₹360", img: "https://orders.popskitchen.in/storage/2024/09/Screenshot_44.png"},
+      {name: "Chicken Masala", price: "₹300", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzq7HXSE58nTc2ZCblwKgYYeN3kEPdBm5JWw&s"}
+    ]
+  }
+};
+
+let currentType='veg', currentCategory='breakfast', cart=[];
+
+function showMenu(type,category){
+  currentType=type; currentCategory=category;
+  const grid=document.getElementById('menuGrid');
+  grid.innerHTML='';
+  menu[type][category].forEach(item=>{
+    const div=document.createElement('div');
+    div.classList.add('card');
+    div.innerHTML=`<img src="${item.img}" alt="${item.name}">
+      <div class="overlay-info">
+        <h3>${item.name}</h3>
+        <p>${item.price}</p>
+      </div>`;
+    div.addEventListener('click', ()=>addToCart(item));
+    grid.appendChild(div);
+  });
+}
+
+function applyFilters(){
+  let filtered=[...menu[currentType][currentCategory]];
+  const search=document.getElementById('searchInput').value.toLowerCase();
+  if(search) filtered=filtered.filter(item=>item.name.toLowerCase().includes(search));
+  const sortBy=document.getElementById('sortSelect').value;
+  if(sortBy==='name') filtered.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sortBy==='price') filtered.sort((a,b)=>Number(a.price.replace('₹',''))-Number(b.price.replace('₹','')));
+  
+  const grid=document.getElementById('menuGrid'); grid.innerHTML='';
+  filtered.forEach(item=>{
+    const div=document.createElement('div');
+    div.classList.add('card');
+    div.innerHTML=`<img src="${item.img}" alt="${item.name}">
+      <div class="overlay-info"><h3>${item.name}</h3><p>${item.price}</p></div>`;
+    div.addEventListener('click', ()=>addToCart(item));
+    grid.appendChild(div);
+  });
+}
+
+function addToCart(item){
+  const index=cart.findIndex(i=>i.name===item.name);
+  if(index>-1) cart[index].qty++;
+  else cart.push({...item, qty:1});
+  renderCart();
+  toggleCart(true);
+}
+
+function renderCart(){
+  const container=document.getElementById('cartItems'); container.innerHTML='';
+  let total=0;
+  cart.forEach((i,index)=>{
+    const div=document.createElement('div');
+    div.classList.add('cart-item');
+    const price=Number(i.price.replace('₹',''))*i.qty;
+    total+=price;
+    div.innerHTML=`<p>${i.name}</p>
+      <input type="number" value="${i.qty}" min="1" onchange="updateQty(${index},this.value)">
+      <p>₹${price}</p>
+      <button onclick="removeItem(${index})" style="background:red;color:white;border:none;border-radius:4px;padding:2px 6px;">x</button>`;
+    container.appendChild(div);
+  });
+  document.getElementById('cartTotal').innerText=`Total: ₹${total}`;
+}
+
+function updateQty(index,value){ cart[index].qty=Number(value); renderCart(); }
+function removeItem(index){ cart.splice(index,1); renderCart(); }
+
+function toggleCart(forceOpen=false){
+  const sidebar=document.getElementById('cartSidebar');
+  if(forceOpen || sidebar.style.right!=='0px') sidebar.style.right='0px';
+  else sidebar.style.right='-400px';
+}
+
+function checkout(){
+  if(cart.length === 0){ 
+    alert("Cart is empty!"); 
+    return; 
+  }
+  const customer_name = prompt("Enter your name:");
+  const phone = prompt("Enter your phone:");
+  const address = prompt("Enter your address:");
+  
+  // Validate phone number (must be exactly 10 digits)
+  const phonePattern = /^\d{10}$/;
+  if(!customer_name || !phone || !address){ 
+    alert("Please provide all details!"); 
+    return; 
+  }
+  if(!phonePattern.test(phone)){
+    alert("❌ Please enter a valid 10-digit phone number!");
+    return;
+  }
+
+  cart.forEach(item => {
+    fetch('http://localhost:5000/order', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        item_name: item.name,
+        price: Number(item.price.replace('₹','')),
+        customer_name, phone, address,
+        quantity: item.qty
+      })
+    })
+    .then(res => res.text())
+    .then(data => console.log(data))
+    .catch(err => console.error(err));
+  });
+
+  alert("✅ Order placed successfully!");
+  cart = [];
+  renderCart();
+  toggleCart();
+}
+
+// Initialize default menu
+showMenu('veg','breakfast');
+</script>
+
+</body>
+</html>
